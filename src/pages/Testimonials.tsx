@@ -275,7 +275,7 @@ const Testimonials = () => {
               <p className="text-base md:text-lg font-semibold text-stakerpol-navy">{noAnswerCopy.title}</p>
               <p className="text-sm text-muted-foreground mt-1">{noAnswerCopy.subtitle}</p>
               <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center items-center mt-4">
-                <a href="tel:+48694133592" className="text-sm md:text-base font-semibold text-stakerpol-navy hover:opacity-80">
+                <a href="tel:+48694133592" onClick={() => trackPhoneClick('testimonials_text')} className="text-sm md:text-base font-semibold text-stakerpol-navy hover:opacity-80">
                   📞 694 133 592
                 </a>
                 <a href="mailto:info@stakerpol.pl" className="text-sm md:text-base font-semibold text-stakerpol-navy hover:opacity-80">

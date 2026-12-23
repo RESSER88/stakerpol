@@ -2,7 +2,7 @@ import { useState } from 'react';
 // useState used by CallbackMiniForm below
 import { Phone, PhoneCall } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { trackCTAClick, trackFormSubmit, trackGenerateLead } from '@/utils/analytics';
+import { trackFormSubmit, trackGenerateLead, trackPhoneClick } from '@/utils/analytics';
 
 const validatePhone = (v: string) => /^[\d\s\-+()]{7,20}$/.test(v);
 
@@ -106,7 +106,7 @@ const ContactConversionCards = ({ formHref = '#form' }: ContactConversionCardsPr
                 </p>
                 <a
                   href="tel:+48694133592"
-                  onClick={() => trackCTAClick('conversion_card_call')}
+                  onClick={() => trackPhoneClick('conversion_card_call')}
                   style={{ backgroundColor: '#F97316', color: '#ffffff' }}
                   className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-lg text-sm font-semibold min-h-[44px] hover:opacity-90 transition-opacity shadow-sm"
                 >

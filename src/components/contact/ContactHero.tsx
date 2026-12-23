@@ -1,5 +1,5 @@
 import { Check, Phone, MessageCircle, Send } from 'lucide-react';
-import { trackCTAClick } from '@/utils/analytics';
+import { trackCTAClick, trackPhoneClick, trackWhatsAppClick } from '@/utils/analytics';
 
 const ContactHero = () => {
   return (
@@ -20,7 +20,7 @@ const ContactHero = () => {
           <div className="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center">
             <a
               href="tel:+48694133592"
-              onClick={() => trackCTAClick('contact_hero_call')}
+              onClick={() => trackPhoneClick('contact_hero_call')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-stakerpol-orange hover:bg-stakerpol-orange/90 text-white font-semibold transition-colors min-h-[48px]"
             >
               <Phone size={18} />
@@ -30,7 +30,7 @@ const ContactHero = () => {
               href="https://wa.me/48694133592"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackCTAClick('contact_hero_whatsapp')}
+              onClick={() => trackWhatsAppClick('contact_hero_whatsapp')}
               className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold transition-colors min-h-[48px]"
             >
               <MessageCircle size={18} />

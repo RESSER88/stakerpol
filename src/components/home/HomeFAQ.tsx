@@ -8,6 +8,7 @@ import {
 import { useSupabaseFAQ } from '@/hooks/useSupabaseFAQ';
 import { useLanguage } from '@/contexts/LanguageContext';
 import FAQSchema from '@/components/seo/FAQSchema';
+import { trackPhoneClick } from '@/utils/analytics';
 
 const HomeFAQ = () => {
   const { language } = useLanguage();
@@ -70,6 +71,7 @@ const HomeFAQ = () => {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center items-center mt-4">
             <a
               href="tel:+48694133592"
+              onClick={() => trackPhoneClick('faq_text')}
               className="text-sm md:text-base font-semibold text-navy-brand hover:text-orange-cta transition-colors"
             >
               📞 694 133 592

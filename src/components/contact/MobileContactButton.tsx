@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Mail, X, Send, Phone } from 'lucide-react';
 import { useContactForm } from '@/hooks/useContactForm';
-import { trackCTAClick } from '@/utils/analytics';
+import { trackCTAClick, trackPhoneClick } from '@/utils/analytics';
 import { ROUTES } from '@/config/routes';
 
 const MobileContactButton = () => {
@@ -91,7 +91,7 @@ const MobileContactButton = () => {
                 {/* Phone button */}
                 <a
                   href="tel:+48694133592"
-                  onClick={() => trackCTAClick('mobile_call_button')}
+                  onClick={() => trackPhoneClick('mobile_call_button')}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-lg text-sm font-semibold text-white bg-[hsl(210,60%,25%)] hover:bg-[hsl(210,60%,20%)] transition-all"
                 >
                   <Phone size={16} />

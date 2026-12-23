@@ -1,6 +1,7 @@
 import { Phone, Mail, MessageCircle, Clock, MapPin } from 'lucide-react';
 import michalPhoto from '@/assets/michal-seweryn.jpg';
 import { yearsInBusinessLabel } from '@/utils/yearsInBusiness';
+import { trackPhoneClick, trackWhatsAppClick } from '@/utils/analytics';
 
 const ContactDetailsCard = () => {
   return (
@@ -17,7 +18,7 @@ const ContactDetailsCard = () => {
           </div>
           <div className="min-w-0">
             <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">Telefon</div>
-            <a href="tel:+48694133592" className="text-stakerpol-navy font-bold text-lg hover:underline">694 133 592</a>
+            <a href="tel:+48694133592" onClick={() => trackPhoneClick('contact_details')} className="text-stakerpol-navy font-bold text-lg hover:underline">694 133 592</a>
             <div className="text-xs text-gray-500 mt-0.5">pon–pt 8:00–17:00</div>
           </div>
         </div>
@@ -38,7 +39,7 @@ const ContactDetailsCard = () => {
           </div>
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">WhatsApp</div>
-            <a href="https://wa.me/48694133592" target="_blank" rel="noopener noreferrer" className="text-stakerpol-navy font-semibold hover:underline">694 133 592</a>
+            <a href="https://wa.me/48694133592" target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick('contact_details')} className="text-stakerpol-navy font-semibold hover:underline">694 133 592</a>
           </div>
         </div>
 
